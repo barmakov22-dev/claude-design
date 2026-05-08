@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" width="240" height="56">
+  
+  <g>
+    <path d="M8 32 L24 14 L40 32 L40 46 L8 46 Z" fill="#0E1525"></path>
+    <path d="M24 14 L40 32 L36 32 L24 19 L12 32 L8 32 Z" fill="#2D5BFF"></path>
+    <rect x="20" y="32" width="8" height="14" fill="#F7F8FA"></rect>
+  </g>
+  
+  <text x="56" y="38" font-family="Unbounded, system-ui, sans-serif" font-weight="700" font-size="22" fill="#0E1525" letter-spacing="-0.5">КрасЖильё</text>
+</svg>

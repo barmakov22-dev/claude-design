@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Property card</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;background:var(--bg);padding:24px;font-family:var(--font-body);}
+  .label{font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:12px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);}
+  .photo{aspect-ratio:4/3;background:linear-gradient(135deg,#3a4a6a,#1a2030);position:relative;}
+  .photo .badges{position:absolute;top:10px;left:10px;display:flex;gap:6px;}
+  .photo .heart{position:absolute;top:10px;right:10px;width:32px;height:32px;background:rgba(255,255,255,.92);border-radius:999px;display:grid;place-items:center;font-size:14px;}
+  .badge{font-size:10px;font-weight:600;padding:4px 8px;border-radius:6px;letter-spacing:.06em;text-transform:uppercase;background:var(--brand-500);color:#fff;}
+  .body{padding:14px 16px;}
+  .price{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--fg-1);font-variant-numeric:tabular-nums;}
+  .meta{font-size:14px;color:var(--fg-1);margin-top:6px;font-weight:500;}
+  .addr{font-size:13px;color:var(--fg-2);margin-top:4px;display:flex;align-items:center;gap:4px;}
+  .card.hover{box-shadow:var(--shadow-md);border-color:var(--border-strong);}
+</style></head>
+<body class="kj-root">
+  <div class="label">Property card · default + hover</div>
+  <div class="grid">
+    <div class="card">
+      <div class="photo"><div class="badges"><span class="badge">Хит</span></div><div class="heart">♡</div></div>
+      <div class="body">
+        <div class="price">8 450 000 ₽</div>
+        <div class="meta">2-комн. · 54 м² · 3/9 эт.</div>
+        <div class="addr">↳ ул. Партизана Железняка, Взлётка</div>
+      </div>
+    </div>
+    <div class="card hover">
+      <div class="photo" style="background:linear-gradient(135deg,#5a6a8a,#2e3445)"><div class="badges"><span class="badge" style="background:#F59E0B;color:#5C3D03">Снижена</span></div><div class="heart" style="color:#EF4444">♥</div></div>
+      <div class="body">
+        <div class="price">12 900 000 ₽</div>
+        <div class="meta">3-комн. · 78 м² · 5/12 эт.</div>
+        <div class="addr">↳ ул. Молокова, Северный</div>
+      </div>
+    </div>
+  </div>
+</body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Colors · Semantic</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;background:var(--bg);font-family:var(--font-body);padding:20px;}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .row{display:flex;align-items:center;gap:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 16px;}
+  .dot{width:32px;height:32px;border-radius:var(--radius-xs);}
+  .meta .name{font-weight:600;font-size:14px;color:var(--fg-1);}
+  .meta .hex{font-family:var(--font-mono);font-size:11px;color:var(--fg-3);margin-top:2px;}
+  .chip{margin-left:auto;font-size:11px;font-weight:600;padding:4px 8px;border-radius:var(--radius-xs);}
+  .label{font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin:0 0 8px 4px;}
+</style></head>
+<body class="kj-root">
+  <div class="label">Semantic · Status colors</div>
+  <div class="grid">
+    <div class="row"><div class="dot" style="background:#10B981"></div>
+      <div class="meta"><div class="name">Success</div><div class="hex">#10B981</div></div>
+      <div class="chip" style="background:#E6F9F1;color:#0F8A66">Заявка отправлена</div></div>
+    <div class="row"><div class="dot" style="background:#EF4444"></div>
+      <div class="meta"><div class="name">Danger</div><div class="hex">#EF4444</div></div>
+      <div class="chip" style="background:#FDECEC;color:#B83434">Объект продан</div></div>
+    <div class="row"><div class="dot" style="background:#F59E0B"></div>
+      <div class="meta"><div class="name">Warning</div><div class="hex">#F59E0B</div></div>
+      <div class="chip" style="background:#FDF3E0;color:#9C6B0A">Цена снижена</div></div>
+    <div class="row"><div class="dot" style="background:#14B8A6"></div>
+      <div class="meta"><div class="name">Teal · accent 2</div><div class="hex">#14B8A6</div></div>
+      <div class="chip" style="background:#E6FAF7;color:#0F8A7C">Верифицировано</div></div>
+  </div>
+</body></html>

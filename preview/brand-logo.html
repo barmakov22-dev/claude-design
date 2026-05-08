@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Brand · Logo</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--fg-1);}
+  .wrap{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .tile{padding:24px;border-radius:var(--radius-md);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;min-height:120px;}
+  .tile.dark{background:var(--bg-dark);border-color:transparent;}
+  .tile.light{background:var(--bg-card);}
+  .tile.tinted{background:var(--brand-50);border-color:transparent;}
+  .label{position:absolute;font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin:8px 0 0 12px;}
+  .cell{position:relative;}
+</style></head>
+<body class="kj-root">
+  <div class="wrap">
+    <div class="cell"><div class="tile light"><img src="../assets/logo-placeholder.svg" height="40" alt=""></div></div>
+    <div class="cell"><div class="tile dark"><img src="../assets/logo-placeholder-light.svg" height="40" alt=""></div></div>
+    <div class="cell"><div class="tile tinted"><img src="../assets/logo-placeholder.svg" height="40" alt=""></div></div>
+    <div class="cell"><div class="tile light" style="gap:12px"><img src="../assets/logo-mark.svg" height="48" alt=""><img src="../assets/logo-mark.svg" height="32" alt=""><img src="../assets/logo-mark.svg" height="20" alt=""></div></div>
+  </div>
+</body></html>

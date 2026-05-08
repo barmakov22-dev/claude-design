@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>КрасЖильё — слайды</title>
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <script src="deck-stage.js"></script>
+  <style>
+    body { margin: 0; background: #0B1019; }
+    deck-stage { --slide-w: 1280px; --slide-h: 720px; }
+    section.slide {
+      width: 1280px; height: 720px;
+      background: #F7F8FA; color: var(--fg-1);
+      font-family: var(--font-body);
+      box-sizing: border-box; overflow: hidden;
+      position: relative;
+    }
+    section.slide.dark { background: #0E1525; color: #fff; }
+    section.slide.darker { background: #0B1019; color: #fff; }
+
+    /* Slide chrome */
+    .slide-pad { padding: 72px 96px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+    .slide-eyebrow {
+      font-size: 14px; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--brand-500);
+    }
+    .slide.dark .slide-eyebrow, .slide.darker .slide-eyebrow { color: var(--brand-300); }
+    .slide-logo { position: absolute; top: 40px; left: 96px; }
+    .slide-logo img { height: 28px; }
+    .slide-page-num { position: absolute; bottom: 40px; right: 96px; font-family: var(--font-mono); font-size: 12px; color: var(--fg-3); }
+    .slide.dark .slide-page-num, .slide.darker .slide-page-num { color: rgba(255,255,255,.4); }
+
+    /* === Title slide === */
+    .title-h {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 96px; line-height: 1; letter-spacing: -.025em;
+      margin: auto 0 0; max-width: 18ch;
+    }
+    .title-h em { font-style: normal; color: var(--brand-300); }
+    .title-sub { font-size: 22px; line-height: 1.4; color: rgba(255,255,255,.65); margin-top: 24px; max-width: 50ch; }
+    .title-meta { display: flex; gap: 32px; margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); }
+    .title-meta div { font-size: 14px; color: rgba(255,255,255,.7); }
+    .title-meta strong { color: #fff; display: block; font-weight: 600; font-size: 16px; margin-top: 2px; }
+
+    /* === Content slide === */
+    .content-h {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: 56px; line-height: 1.05; letter-spacing: -.02em;
+      margin: 16px 0 24px; max-width: 22ch;
+    }
+    .content-sub { font-size: 22px; line-height: 1.5; color: var(--fg-2); max-width: 60ch; }
+
+    /* === Stats slide === */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: auto; }
+    .stat-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 20px; padding: 40px 32px; min-height: 220px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .slide.dark .stat-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
+    .stat-num { font-family: var(--font-display); font-weight: 700; font-size: 88px; line-height: 1; letter-spacing: -.025em; color: var(--brand-500); font-variant-numeric: tabular-nums; }
+    .slide.dark .stat-num { color: var(--brand-300); }
+    .stat-lbl { font-size: 16px; line-height: 1.4; color: var(--fg-2); margin-top: 12px; }
+    .slide.dark .stat-lbl { color: rgba(255,255,255,.7); }
+
+    /* === Property showcase === */
+    .ps-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; height: 100%; }
+    .ps-photo {
+      border-radius: 24px;
+      background: url('https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1200&auto=format&fit=crop') center/cover;
+      position: relative;
+    }
+    .ps-photo .badges { position: absolute; top: 20px; left: 20px; display: flex; gap: 8px; }
+    .ps-badge { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 8px; letter-spacing: .06em; text-transform: uppercase; }
+    .ps-badge-hit { background: var(--warning); color: #5C3D03; }
+    .ps-badge-verified { background: #fff; color: #0F8A7C; }
+    .ps-meta { display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+    .ps-price { font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -.025em; color: var(--fg-1); font-variant-numeric: tabular-nums; }
+    .ps-rooms { font-size: 24px; font-weight: 600; color: var(--fg-1); }
+    .ps-addr { font-size: 18px; color: var(--fg-2); }
+    .ps-features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; padding-top: 24px; border-top: 1px solid var(--border); margin-top: 8px; }
+    .ps-feature { display: flex; flex-direction: column; gap: 2px; }
+    .ps-feature-lbl { font-size: 12px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+    .ps-feature-val { font-size: 18px; font-weight: 600; color: var(--fg-1); font-variant-numeric: tabular-nums; }
+
+    /* === Quote slide === */
+    .quote-h {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: 56px; line-height: 1.15; letter-spacing: -.02em;
+      max-width: 24ch; margin: auto 0;
+    }
+    .quote-h::before { content: '«'; color: var(--brand-300); margin-right: 8px; }
+    .quote-h::after { content: '»'; color: var(--brand-300); margin-left: 8px; }
+    .quote-author { display: flex; align-items: center; gap: 20px; margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.12); }
+    .quote-avatar { width: 64px; height: 64px; border-radius: 999px; background: linear-gradient(135deg,#5C7DFF,#2D5BFF); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 24px; color: #fff; }
+    .quote-name { font-family: var(--font-display); font-weight: 600; font-size: 20px; }
+    .quote-role { font-size: 14px; color: rgba(255,255,255,.6); margin-top: 2px; }
+
+    /* === Contact slide === */
+    .ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; height: 100%; align-items: center; }
+    .ct-h { font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 1.05; letter-spacing: -.02em; margin: 0 0 24px; }
+    .ct-sub { font-size: 20px; line-height: 1.5; color: rgba(255,255,255,.7); }
+    .ct-info { display: flex; flex-direction: column; gap: 28px; }
+    .ct-row { display: flex; flex-direction: column; gap: 4px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .ct-row:last-child { border-bottom: none; }
+    .ct-lbl { font-size: 12px; font-weight: 600; color: var(--brand-300); text-transform: uppercase; letter-spacing: .08em; }
+    .ct-val { font-family: var(--font-display); font-weight: 600; font-size: 32px; letter-spacing: -.01em; color: #fff; }
+  </style>
+</head>
+<body>
+<deck-stage>
+
+  <!-- 1. Title -->
+  <section class="slide darker">
+    <div class="slide-pad">
+      <img src="../assets/logo-placeholder-light.svg" height="32" style="margin-bottom: auto" alt="">
+      <div class="slide-eyebrow">Презентация · апрель 2026</div>
+      <h1 class="title-h">Как мы продаём <em>квартиры в Красноярске —</em> простыми словами</h1>
+      <p class="title-sub">12 лет на рынке, 2 380 сделок, 4,9 на 2ГИС. Никаких авансов, никаких скрытых комиссий.</p>
+      <div class="title-meta">
+        <div>Спикер<strong>Алексей Петров</strong></div>
+        <div>Должность<strong>Сооснователь</strong></div>
+        <div>Дата<strong>12 апреля 2026</strong></div>
+      </div>
+    </div>
+    <div class="slide-page-num">01 / 05</div>
+  </section>
+
+  <!-- 2. Stats -->
+  <section class="slide">
+    <div class="slide-pad">
+      <img src="../assets/logo-placeholder.svg" height="28" alt="" style="margin-bottom: 32px">
+      <div class="slide-eyebrow">Цифры за 12 лет</div>
+      <h2 class="content-h">Не «лидеры рынка». Просто работаем долго и по-честному.</h2>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num">2 380</div><div class="stat-lbl">сделок проведено с 2014 года — от однушки до загородного дома</div></div>
+        <div class="stat-card"><div class="stat-num">7 дн</div><div class="stat-lbl">средний срок подбора квартиры под бюджет и район клиента</div></div>
+        <div class="stat-card"><div class="stat-num">96%</div><div class="stat-lbl">клиентов рекомендуют нас знакомым — данные за последние 24 месяца</div></div>
+      </div>
+    </div>
+    <div class="slide-page-num">02 / 05</div>
+  </section>
+
+  <!-- 3. Property showcase -->
+  <section class="slide">
+    <div class="slide-pad" style="padding: 48px 48px;">
+      <div class="ps-layout">
+        <div class="ps-photo">
+          <div class="badges">
+            <span class="ps-badge ps-badge-hit">Хит</span>
+            <span class="ps-badge ps-badge-verified">Проверена</span>
+          </div>
+        </div>
+        <div class="ps-meta">
+          <div>
+            <div class="slide-eyebrow" style="margin-bottom: 16px">Объект недели</div>
+            <div class="ps-rooms">3-комн. квартира с видом на Енисей</div>
+            <div class="ps-addr">ул. Молокова, 1Б · Северный · 5 минут до парка</div>
+          </div>
+          <div class="ps-price">12 900 000 ₽</div>
+          <div class="ps-features">
+            <div class="ps-feature"><div class="ps-feature-lbl">Площадь</div><div class="ps-feature-val">78 м²</div></div>
+            <div class="ps-feature"><div class="ps-feature-lbl">Этаж</div><div class="ps-feature-val">5 / 12</div></div>
+            <div class="ps-feature"><div class="ps-feature-lbl">Цена за м²</div><div class="ps-feature-val">165 384 ₽</div></div>
+            <div class="ps-feature"><div class="ps-feature-lbl">Срок сделки</div><div class="ps-feature-val">7–10 дней</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-page-num">03 / 05</div>
+  </section>
+
+  <!-- 4. Big quote -->
+  <section class="slide dark">
+    <div class="slide-pad">
+      <img src="../assets/logo-placeholder-light.svg" height="28" alt="" style="margin-bottom: auto">
+      <div class="slide-eyebrow">Клиентский отзыв</div>
+      <h2 class="quote-h">Я ожидала «вам всё подойдёт», а получила «эту квартиру не покупайте — там трещина в плите». Странно для риелторов, но круто.</h2>
+      <div class="quote-author">
+        <div class="quote-avatar">МК</div>
+        <div>
+          <div class="quote-name">Мария Котельникова</div>
+          <div class="quote-role">Купила 2-комн. на Взлётке, ноябрь 2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-page-num">04 / 05</div>
+  </section>
+
+  <!-- 5. Contacts -->
+  <section class="slide darker">
+    <div class="slide-pad">
+      <img src="../assets/logo-placeholder-light.svg" height="32" alt="" style="margin-bottom: 32px">
+      <div class="ct-grid">
+        <div>
+          <div class="slide-eyebrow" style="margin-bottom: 24px">Поговорим?</div>
+          <h2 class="ct-h">Перезвоним за 15 минут</h2>
+          <p class="ct-sub">Расскажите коротко, что ищете — подберём 5–8 вариантов под ваш бюджет и район. Бесплатно и без обязательств.</p>
+        </div>
+        <div class="ct-info">
+          <div class="ct-row"><div class="ct-lbl">Телефон</div><div class="ct-val">+7 (391) 200-00-00</div></div>
+          <div class="ct-row"><div class="ct-lbl">Email</div><div class="ct-val">info@krasjilio.ru</div></div>
+          <div class="ct-row"><div class="ct-lbl">Офис</div><div class="ct-val">Красноярск, Карла Маркса, 95</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-page-num">05 / 05</div>
+  </section>
+
+</deck-stage>
+</body>
+</html>

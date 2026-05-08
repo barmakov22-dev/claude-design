@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Badges</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;background:var(--bg);padding:24px;font-family:var(--font-body);}
+  .label{font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:12px;}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center;}
+  .meta{font-family:var(--font-mono);font-size:11px;color:var(--fg-3);width:80px;}
+  .badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;letter-spacing:.06em;text-transform:uppercase;}
+  .b-new{background:var(--brand-500);color:#fff;}
+  .b-hit{background:var(--warning);color:#5C3D03;}
+  .b-down{background:#FDECEC;color:#B83434;}
+  .b-verified{background:#E6FAF7;color:#0F8A7C;}
+  .b-sold{background:var(--gray-700);color:#fff;}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--bg-card);border:1px solid var(--border);color:var(--fg-1);}
+  .chip.active{background:var(--brand-50);border-color:var(--brand-300);color:var(--brand-700);}
+</style></head>
+<body class="kj-root">
+  <div class="label">Badges</div>
+  <div class="row"><span class="meta">badges</span>
+    <span class="badge b-new">Новый</span>
+    <span class="badge b-hit">Хит</span>
+    <span class="badge b-down">Снижена</span>
+    <span class="badge b-verified">Верифицировано</span>
+    <span class="badge b-sold">Продано</span>
+  </div>
+  <div class="label" style="margin-top:8px">Chips · filter</div>
+  <div class="row"><span class="meta">chips</span>
+    <span class="chip active">2-комн. ×</span>
+    <span class="chip active">Северный ×</span>
+    <span class="chip">До 8 млн ₽</span>
+    <span class="chip">С балконом</span>
+    <span class="chip">Не первый этаж</span>
+  </div>
+</body></html>

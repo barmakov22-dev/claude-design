@@ -1,0 +1,259 @@
+/* ========================================================================
+   КрасЖильё — Design Tokens
+   Подключайте этот файл первым. Все CSS-переменные доступны глобально.
+   ======================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ---------- Цвет: бренд ---------- */
+  --brand-50:  #EEF3FF;
+  --brand-100: #DCE5FF;
+  --brand-200: #B4C4FF;
+  --brand-300: #8AA3FF;
+  --brand-400: #5C7DFF;
+  --brand-500: #2D5BFF;   /* primary */
+  --brand-600: #1F47DB;
+  --brand-700: #1838B0;
+  --brand-800: #142C8A;
+  --brand-900: #0E1F66;
+  --brand:     var(--brand-500);
+
+  /* ---------- Цвет: вторичный (мятный для меток) ---------- */
+  --teal-50:  #E6FAF7;
+  --teal-100: #BFF1E8;
+  --teal-300: #5BD9C2;
+  --teal-500: #14B8A6;
+  --teal-700: #0F8A7C;
+  --teal:     var(--teal-500);
+
+  /* ---------- Нейтральные (графитовая шкала, холодная) ---------- */
+  --gray-0:   #FFFFFF;
+  --gray-50:  #F7F8FA;     /* page bg, тёплый off-white */
+  --gray-100: #EFF1F5;
+  --gray-200: #E5E8EE;     /* default border */
+  --gray-300: #CBD0DA;     /* hover border */
+  --gray-400: #9AA3B5;
+  --gray-500: #6B7388;
+  --gray-600: #4A5365;     /* secondary text */
+  --gray-700: #2E3445;
+  --gray-800: #1A2030;
+  --gray-900: #0E1525;     /* primary text, dark sections */
+  --gray-950: #0B1019;     /* hyper-dark accents */
+
+  /* ---------- Семантика ---------- */
+  --success:   #10B981;
+  --success-bg:#E6F9F1;
+  --danger:    #EF4444;
+  --danger-bg: #FDECEC;
+  --warning:   #F59E0B;
+  --warning-bg:#FDF3E0;
+  --info:      var(--brand-500);
+  --info-bg:   var(--brand-50);
+
+  /* ---------- Поверхности ---------- */
+  --bg:           var(--gray-50);
+  --bg-card:      var(--gray-0);
+  --bg-dark:      var(--gray-900);
+  --bg-darker:    var(--gray-950);
+  --overlay:      rgba(14, 21, 37, .5);
+  --sticky-blur:  rgba(247, 248, 250, .85);
+
+  /* ---------- Текст ---------- */
+  --fg-1:      var(--gray-900);    /* основной */
+  --fg-2:      var(--gray-600);    /* вторичный */
+  --fg-3:      var(--gray-500);    /* приглушённый */
+  --fg-on-dark:#FFFFFF;
+  --fg-on-dark-2: rgba(255,255,255,.72);
+
+  /* ---------- Границы ---------- */
+  --border:        var(--gray-200);
+  --border-strong: var(--gray-300);
+  --border-dark:   rgba(255,255,255,.12);
+
+  /* ---------- Типографика: семейства ---------- */
+  --font-display: 'Unbounded', system-ui, -apple-system, sans-serif;
+  --font-body:    'Onest', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* ---------- Типографика: размеры (rem-based, base 16) ---------- */
+  --text-xs:    12px;
+  --text-sm:    14px;
+  --text-base:  16px;
+  --text-md:    18px;
+  --text-lg:    20px;
+  --text-xl:    24px;
+  --text-2xl:   32px;
+  --text-3xl:   40px;
+  --text-4xl:   56px;
+  --text-5xl:   72px;
+  --text-6xl:   96px;
+
+  /* ---------- Высоты строк ---------- */
+  --leading-tight:  1.1;
+  --leading-snug:   1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed:1.65;
+
+  /* ---------- Трекинг ---------- */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-caps: 0.08em;
+
+  /* ---------- Радиусы ---------- */
+  --radius-xs:   6px;
+  --radius-sm:  10px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+  --radius-full: 999px;
+
+  /* ---------- Тени (холодные) ---------- */
+  --shadow-sm: 0 1px 2px rgba(14, 21, 37, .06), 0 1px 1px rgba(14, 21, 37, .04);
+  --shadow-md: 0 4px 12px rgba(14, 21, 37, .08), 0 2px 4px rgba(14, 21, 37, .04);
+  --shadow-lg: 0 16px 40px rgba(14, 21, 37, .12), 0 4px 12px rgba(14, 21, 37, .06);
+  --shadow-focus: 0 0 0 4px rgba(45, 91, 255, .18);
+
+  /* ---------- Отступы (4px base) ---------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ---------- Контейнер ---------- */
+  --container-max: 1280px;
+  --container-pad: 24px;
+
+  /* ---------- Анимации ---------- */
+  --ease-standard: cubic-bezier(.2, .8, .2, 1);
+  --dur-micro: 150ms;
+  --dur-base:  250ms;
+  --dur-slow:  400ms;
+
+  /* ---------- Z-index ---------- */
+  --z-sticky: 50;
+  --z-overlay: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+}
+
+/* ============================================================
+   Семантические классы — типографика
+   Используйте на конкретных элементах для ясности.
+   ============================================================ */
+
+.t-display-1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-5xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+.t-display-2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-4xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+.t-h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+.t-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-2xl);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+.t-h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  color: var(--fg-1);
+}
+.t-h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+  color: var(--fg-1);
+}
+.t-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--fg-1);
+}
+.t-body-sm {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--fg-2);
+}
+.t-caption {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--fg-2);
+  letter-spacing: var(--tracking-wide);
+}
+.t-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--brand);
+}
+.t-price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-2xl);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+  font-variant-numeric: tabular-nums;
+}
+.t-mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+/* ============================================================
+   Базовый ресет под систему
+   ============================================================ */
+
+.kj-root {
+  font-family: var(--font-body);
+  color: var(--fg-1);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.kj-root *, .kj-root *::before, .kj-root *::after { box-sizing: border-box; }
